@@ -1,0 +1,16 @@
+[Unit]
+Description=NEARIT - Near Indian Track Live Railway Radar Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/nearit
+ExecStart=/usr/bin/python3 /var/www/nearit/server.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

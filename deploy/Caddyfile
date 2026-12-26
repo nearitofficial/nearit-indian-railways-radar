@@ -1,0 +1,10 @@
+# Example Caddyfile for NEARIT (Near Indian Track)
+# Replace nearit.in with your own domain when self-hosting.
+
+nearit.in {
+    reverse_proxy nearit_radar:3000
+}
+
+www.nearit.in {
+    redir https://nearit.in{uri} permanent
+}

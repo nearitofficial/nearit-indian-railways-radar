@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+
+# Sitemaps
+Sitemap: https://nearit.in/sitemap.xml

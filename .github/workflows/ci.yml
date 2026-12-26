@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Unit Tests & Secret Hygiene
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile Python sources
+        run: python -m py_compile server.py tests/test_server.py
+
+      - name: Run automated unit & HTTP smoke tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify no .env file is committed
+        run: |
+          if [ -f ".env" ]; then
+            echo "ERROR: .env file must never be committed!"
+            exit 1
+          fi

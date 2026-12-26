@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  nearit_radar:
+    build: .
+    container_name: nearit_radar_app
+    restart: always
+    ports:
+      - "0.0.0.0:3010:3000"
+    environment:
+      - PORT=3000
+      - PYTHONUNBUFFERED=1
+      - RAILRADAR_API_KEY=${RAILRADAR_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - nearit_net
+
+networks:
+  nearit_net:
+    name: nearit_net
+    driver: bridge

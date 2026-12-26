@@ -1,0 +1,63 @@
+{
+  "name": "NEARIT - Near Indian Track",
+  "short_name": "NEARIT",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "description": "Live GPS Indian Railways Train Radar & Running Status India - nearit.in",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060f1d",
+  "theme_color": "#081728",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trains Near Me",
+      "short_name": "Near Me",
+      "description": "Find closest running trains on your track",
+      "url": "/?action=near",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Vande Bharat Express",
+      "short_name": "Vande Bharat",
+      "description": "Live Vande Bharat fleet radar",
+      "url": "/?cat=VNDB",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Rajdhani Express",
+      "short_name": "Rajdhani",
+      "description": "Live Rajdhani fleet radar",
+      "url": "/?cat=RAJ",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
